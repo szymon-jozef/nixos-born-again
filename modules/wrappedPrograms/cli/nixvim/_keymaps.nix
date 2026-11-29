@@ -106,27 +106,12 @@
       action = "<C-w>l";
     }
 
-    # same thing in terminal mode
-
+    # exit term mode
     {
       mode = "t";
-      key = "<C-h>";
-      action = "<C-\\><C-n> <C-w>h";
-    }
-    {
-      mode = "t";
-      key = "<C-j>";
-      action = "<C-\\><C-n> <C-w>j";
-    }
-    {
-      mode = "t";
-      key = "<C-k>";
-      action = "<C-\\><C-n> <C-w>k";
-    }
-    {
-      mode = "t";
-      key = "<C-l>";
-      action = "<C-\\><C-n> <C-w>l";
+      key = "<C-x>";
+      action = "<C-\\><C-n>";
+      options.desc = "Leave terminal mode";
     }
 
     # showing diagnostics
