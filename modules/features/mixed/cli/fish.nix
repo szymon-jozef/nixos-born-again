@@ -84,7 +84,7 @@
             '';
         };
 
-        update_noswitch.body =
+        update_build.body =
           # fish
           ''
             echo "=== System packages update ==="
@@ -94,7 +94,7 @@
             git add -A
             git commit --allow-empty -m "chore: state before system update"
 
-            nh os boot -u
+            nh os build -u
 
                 if test $status -eq 0
                     git add ./flake.lock
