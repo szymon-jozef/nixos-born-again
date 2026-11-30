@@ -57,7 +57,7 @@
 
   config = {
     package = pkgs.callPackage ./_package.nix { };
-    filesToPatch = [ "usr/systemd/user/*.service" ];
+    filesToPatch = [ "share/systemd/user/*.service" ];
     flags."--config" = config.constructFiles.generatedConfig.path;
     constructFiles.generatedConfig = {
       content = config."hyprsunset.conf".content;

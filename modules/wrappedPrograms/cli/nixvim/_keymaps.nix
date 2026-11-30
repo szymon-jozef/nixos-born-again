@@ -109,7 +109,7 @@
     # exit term mode
     {
       mode = "t";
-      key = "<C-x>";
+      key = "<C-o>";
       action = "<C-\\><C-n>";
       options.desc = "Leave terminal mode";
     }
