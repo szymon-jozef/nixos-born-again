@@ -84,6 +84,33 @@
             '';
         };
 
+        update_noswitch.body =
+          # fish
+          ''
+            echo "=== System packages update ==="
+            pushd /etc/nixos
+
+            if git pull
+            git add -A
+            git commit --allow-empty -m "chore: state before system update"
+
+            nh os boot -u
+
+                if test $status -eq 0
+                    git add ./flake.lock
+                    git commit --allow-empty -m "chore: update system flake.lock (not yet tested)"
+                    git push
+                else
+                    echo "Error while updating system flake!"
+                end
+
+            else
+                echo "Error: `git pull` failed! System wasn't updated"
+            end
+
+            popd
+          '';
+
         y.body =
           # fish
           ''
