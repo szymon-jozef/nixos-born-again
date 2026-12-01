@@ -1,4 +1,3 @@
-{ self, ... }:
 {
   flake.homeModules.hyprland =
     {
@@ -11,18 +10,13 @@
     let
       # === apps ===
       grim = lib.getExe pkgs.grim;
-      satty = lib.getExe osConfig.wrappers.satty.wrapper;
       jq = lib.getExe pkgs.jq;
       wl_copy = lib.getExe' pkgs.wl-clipboard "wl-copy";
       notify_send = lib.getExe' pkgs.libnotify "notify-send";
       screenshot_path = "${config.xdg.userDirs.pictures}/zrzuty";
       playerctl = lib.getExe pkgs.playerctl;
 
-      # === scripts ===
-      screenshot-region = pkgs.writeShellScript "screenshot-region" ''
-        MONITOR=$(hyprctl monitors -j | ${jq} -r '.[] | select(.focused == true) | .name')
-        ${grim} -o "$MONITOR" - | ${satty} -f -
-      '';
+      screenshot-region = lib.getExe osConfig.wrappers.hyprscreenshot.wrapper;
 
       screenshot-fullscreen = pkgs.writeShellScript "screenshot-fullscreen" ''
         target_path="${screenshot_path}/$(date +'%d-%m-%Y_%H-%M-%S').png"

@@ -51,6 +51,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     wallpapers = {
       url = "github:orangci/walls-catppuccin-mocha";
       flake = false;

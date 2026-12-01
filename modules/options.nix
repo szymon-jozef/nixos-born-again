@@ -1,7 +1,12 @@
 { self, ... }:
 {
   flake.commonModules.options =
-    { pkgs, lib, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
     let
       t = lib.types;
     in
@@ -48,6 +53,11 @@
           pictures = lib.mkOption {
             type = t.str;
             default = "Obrazy";
+          };
+
+          screenshots = lib.mkOption {
+            type = t.str;
+            default = "${config.paths.pictures}/zrzuty";
           };
 
           videos = lib.mkOption {

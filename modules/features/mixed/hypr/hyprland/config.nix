@@ -38,7 +38,7 @@
         };
 
         ecosystem = {
-          enforce_permissions = true;
+          enforce_permissions = false;
         };
 
         xwayland = {

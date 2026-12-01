@@ -6,6 +6,7 @@
       hyprlock
       hyprlauncher
       hyprsunset
+      hyprscreenshot
     ];
   };
 }

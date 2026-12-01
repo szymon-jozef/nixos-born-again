@@ -1,6 +1,12 @@
 {
   flake.homeModules.hyprland =
-    { pkgs, lib, ... }:
+    {
+      inputs,
+      pkgs,
+      lib,
+      osConfig,
+      ...
+    }:
     {
       wayland.windowManager.hyprland.settings = {
 
@@ -17,6 +23,11 @@
           }
           {
             binary = "${pkgs.xdg-desktop-portal-hyprland}/libexec/.xdg-desktop-portal-hyprland-wrapped";
+            type = "screencopy";
+            mode = "allow";
+          }
+          {
+            binary = lib.getExe osConfig.wrappers.hyprscreenshot.wrapper;
             type = "screencopy";
             mode = "allow";
           }

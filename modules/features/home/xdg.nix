@@ -13,7 +13,7 @@
       ];
 
       imageViewer = "feh.desktop";
-      pdfViewer = "org.pwmt.zathura.desktop"; # sadly not a standard .desktop name :(
+      pdfViewer = "org.pwmt.zathura.desktop";
       audioPlayer = "mpv";
     in
     {
@@ -71,18 +71,18 @@
         userDirs = {
           enable = true;
           createDirectories = true;
+          setSessionVariables = true;
 
           documents = homePaths.documents;
           download = homePaths.download;
           pictures = homePaths.pictures;
           videos = homePaths.videos;
           projects = homePaths.projects;
+          music = homePaths.music;
 
           desktop = null;
-          music = homePaths.music;
           templates = null;
           publicShare = null;
-          setSessionVariables = true;
         };
       };
     };
