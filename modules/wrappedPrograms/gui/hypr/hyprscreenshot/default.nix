@@ -5,6 +5,7 @@
       (import ./_module.nix { inherit inputs; })
     ];
     notify = true;
+    filename = "%d-%m-%Y_%H:%m:%s";
   };
 
   flake.nixosModules.hyprscreenshot = { config, ... }: {

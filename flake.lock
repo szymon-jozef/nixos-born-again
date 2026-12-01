@@ -295,11 +295,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796139481,
-        "narHash": "sha256-UnkHziTfBi02vKB/kkcfhCfquFjHw/kP5Dn+DYpDim8=",
+        "lastModified": 1796156693,
+        "narHash": "sha256-jpwXaZe/fNfDT3eVP19INAA0F+g1JSuUjszceK9hli4=",
         "owner": "hyprwm",
         "repo": "hyprscreenshot",
-        "rev": "8491dbe01c77b8dad9cd705df9a74f019aa9454d",
+        "rev": "2f5fc54f55f38ea499747bd0bc517ec170b06bb5",
         "type": "github"
       },
       "original": {

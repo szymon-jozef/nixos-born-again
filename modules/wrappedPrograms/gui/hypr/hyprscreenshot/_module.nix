@@ -17,6 +17,13 @@
       example = "/home/john/Pictures/screenshots";
     };
 
+    filename = lib.mkOption {
+      type = lib.types.str;
+      default = "%Y-%m-%d_%H-%M-%S";
+      description = "The name of the screenshot in strftime format";
+      example = "%Y-%m-%d_%H-%M-%S";
+    };
+
     notify = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -37,6 +44,7 @@
       "--output-dir" = lib.mkIf (config.output-dir != null) config.output-dir;
       "--notify" = lib.mkIf (config.notify == true) true;
       "--decorate" = lib.mkIf (config.decorate != null) config.decorate;
+      "--filename" = config.filename;
     };
 
     package = lib.mkDefault inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default;

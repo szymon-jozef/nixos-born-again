@@ -41,7 +41,7 @@
     imports = [ self.wrappers.satty.install ];
     wrappers.satty = {
       enable = true;
-      settings.general.output-filename = "~/${config.paths.pictures}/zrzuty/%d-%m-%Y_%H:%M:%S.png";
+      settings.general.output-filename = "~/${config.paths.pictures}/zrzuty/%d-%m-%y_%h:%m:%s.png";
     };
   };
 }
