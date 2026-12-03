@@ -23,10 +23,12 @@
           openFirewall = true;
         };
       };
+
+      environment.systemPackages = with pkgs; [ epic-games-launcher ];
     };
 
   flake.homeModules.gaming =
-    { pkgs, pkgs-stable, ... }:
+    { pkgs, ... }:
     {
       home.packages = with pkgs; [
         steam
@@ -34,7 +36,7 @@
         prismlauncher
         heroic
         lutris
-        # pkgs-stable.rpcs3 | commented out since shit doesn't work rn
+#        rpcs3
         pcsx2
       ];
     };

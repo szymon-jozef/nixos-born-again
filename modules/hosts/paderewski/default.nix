@@ -17,9 +17,18 @@ in
     modules = [
       (
         # backup services
-        { lib, config, ... }:
+        {
+          lib,
+          pkgs,
+          config,
+          ...
+        }:
         {
           system.hostname = hostname;
+
+          environment.systemPackages = [ pkgs.sbctl ];
+
+          boot.loader.limine.secureBoot.enable = true;
 
           imports =
             with self.nixosModules;
