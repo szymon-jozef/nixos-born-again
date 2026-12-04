@@ -29,6 +29,8 @@ in
           environment.systemPackages = [ pkgs.sbctl ];
 
           boot.loader.limine.secureBoot.enable = true;
+          boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+          systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
 
           imports =
             with self.nixosModules;
