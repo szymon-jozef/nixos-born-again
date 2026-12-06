@@ -30,7 +30,10 @@ in
 
           boot.loader.limine.secureBoot.enable = true;
           boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-eac;
-          systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
+
+          cachyos-eac.enable = true;
+          services.epic-eac.enable = true;
+          boot.loader.efi.canTouchEfiVariables = true;
 
           imports =
             with self.nixosModules;
@@ -39,7 +42,7 @@ in
               locale-polish
               secrets
 
-              bootloader-gpt
+              # bootloader-gpt
 
               packages
               packages-virtualisation
@@ -73,6 +76,10 @@ in
 
               ./_hardware.nix
               ./_backup.nix
+            ]
+            ++ [
+              inputs.nix-cachyos-kernel.nixosModules.cachyos-eac
+              inputs.nix-cachyos-kernel.nixosModules.epic-eac
             ];
 
           # home-manager imports go here
