@@ -8,6 +8,7 @@
   opts = {
     number = true;
     relativenumber = true;
+    exrc = true;
 
     signcolumn = "yes";
 
