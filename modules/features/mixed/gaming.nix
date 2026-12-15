@@ -22,6 +22,11 @@
           enable = true;
           openFirewall = true;
         };
+
+      };
+      services.wivrn = {
+        enable = true;
+        openFirewall = true;
       };
 
       environment.systemPackages = with pkgs; [ epic-games-launcher ];
@@ -36,7 +41,7 @@
         prismlauncher
         heroic
         lutris
-#        rpcs3
+        #        rpcs3
         pcsx2
       ];
     };

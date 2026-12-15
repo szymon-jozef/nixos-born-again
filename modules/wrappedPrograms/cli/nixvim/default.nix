@@ -12,10 +12,7 @@
         packages.nvim = inputs.nixvim.legacyPackages.${system}.makeNixvimWithModule {
           module = {
             imports = [
-              ./_general.nix
-              ./_keymaps.nix
-              ./_plugins
-              ./_lsp
+              ./_vim1
             ];
           };
         };
