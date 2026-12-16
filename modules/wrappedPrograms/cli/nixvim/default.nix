@@ -12,7 +12,7 @@
         packages.nvim = inputs.nixvim.legacyPackages.${system}.makeNixvimWithModule {
           module = {
             imports = [
-              ./_vim2
+              ./_config
             ];
           };
         };

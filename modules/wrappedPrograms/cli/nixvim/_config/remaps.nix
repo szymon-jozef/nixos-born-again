@@ -92,7 +92,7 @@
     {
       mode = "n";
       key = "-";
-      action = "<cmd>Ex<cr>";
+      action = "<cmd>Oil<cr>";
       options.desc = "Open file explorer";
     }
 
