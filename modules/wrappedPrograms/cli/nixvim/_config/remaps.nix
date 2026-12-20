@@ -96,5 +96,11 @@
       options.desc = "Open file explorer";
     }
 
+    {
+      mode = "n";
+      key = "grd";
+      action.__raw = "function() vim.lsp.buf.definition() end";
+      options.desc = "Go to definition";
+    }
   ];
 }
