@@ -34,7 +34,7 @@
     tabstop = 4;
     scrolloff = 8;
 
-    #signcolumn = "yes";
+    signcolumn = "yes";
 
     splitbelow = true;
     splitright = true;

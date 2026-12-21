@@ -102,5 +102,11 @@
       action.__raw = "function() vim.lsp.buf.definition() end";
       options.desc = "Go to definition";
     }
+    {
+      mode = "n";
+      key = "<M-b>";
+      action = "<cmd>b# | bd#<cr>";
+      options.desc = "Close current buffer";
+    }
   ];
 }
